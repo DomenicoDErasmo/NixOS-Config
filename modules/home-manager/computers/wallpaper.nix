@@ -7,7 +7,7 @@
   wallpaperScript = pkgs.writeShellScriptBin "random-wallpaper" ''
     WALLPAPER_DIR="${config.home.homeDirectory}/Pictures/wallpapers/nature"
     FILE=$(find "${wallpaperDir}" -type f \( -iname '*.jpg' -o -iname '*.png' \) | shuf -n 1)
-    swww img "$FILE" --transition-duration 2
+    ${pkgs.awww}/bin/awww img "$FILE" --transition-duration 2
   '';
 in {
   home.packages = [wallpaperScript];

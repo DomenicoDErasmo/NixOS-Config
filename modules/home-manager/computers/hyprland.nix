@@ -6,9 +6,9 @@
       # Give Wayland a moment to settle
       sleep 1
 
-      ${pkgs.swww}/bin/swww-daemon &
+      ${pkgs.awww}/bin/awww-daemon &
 
-      # Wait for swww to be ready
+      # Wait for awww to be ready
       sleep 1
 
       ${pkgs.mako}/bin/mako &
@@ -18,6 +18,7 @@
   in {
     enable = true;
     systemd.enable = true;
+    configType = "hyprlang";
 
     settings = {
       exec-once = ''${startupScript}/bin/post-hyprland-startup'';
@@ -41,6 +42,10 @@
         "$mod CTRL ALT, right, movewindow, r"
         "$mod CTRL ALT, down, movewindow, d"
       ];
+
+      input = {
+        kb_options = "caps:escape";
+      };
 
       decoration = {
         rounding = 16;

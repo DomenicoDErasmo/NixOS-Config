@@ -34,7 +34,7 @@ in {
     zsh
     rofi
     waybar
-    swww
+    awww
     home-manager
     perf
     flamegraph

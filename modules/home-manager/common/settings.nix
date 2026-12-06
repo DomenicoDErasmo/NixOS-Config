@@ -12,14 +12,17 @@
     # Rust installer for certain dependencies
     cargo
 
+    # Terminal Bonsai ASCII Art
+    cbonsai 
+
     # Claude Code
     claude-code
 
     # CLI for codecrafters projects
     codecrafters-cli
 
-    # Terminal Bonsai ASCII Art
-    cbonsai 
+    # Repeats text
+    cowsay
 
     # Better LS
     eza
@@ -39,8 +42,14 @@
     # Performance measuring
     hyperfine
 
+    # Image to ASCII art
+    jp2a
+
     # JSON parsing
     jq
+
+    # Random gradient to cat
+    lolcat
 
     # Markdown Linting
     markdownlint-cli2
