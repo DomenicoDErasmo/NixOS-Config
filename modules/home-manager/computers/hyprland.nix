@@ -15,9 +15,7 @@
       ${pkgs.wlsunset}/bin/wlsunset -l 40.7128 -L -74.0060 -t 3500 -T 6500 &
 
     '';
-    grimblast = "${pkgs.grimblast}/bin/grimblast";
-    satty = "${pkgs.satty}/bin/satty";
-    wlCopy = "${pkgs.wl-clipboard}/bin/wl-copy";
+    hyprshot = "${pkgs.hyprshot}/bin/hyprshot --freeze -o $HOME/Pictures/Screenshots";
   in {
     enable = true;
     systemd.enable = true;
@@ -55,9 +53,10 @@
       hl.bind(mod .. " + M", hl.dsp.exit())
       hl.bind("ALT + TAB", hl.dsp.exec_cmd("rofi -show drun -show-icons"))
 
-      -- Screenshots: Print = region to clipboard, Shift+Print = region into satty to annotate
-      hl.bind("Print", hl.dsp.exec_cmd("${grimblast} --freeze copy area"))
-      hl.bind("SHIFT + Print", hl.dsp.exec_cmd("${grimblast} --freeze save area - | ${satty} --filename - --copy-command ${wlCopy} --early-exit"))
+      -- Screenshots (saved to ~/Pictures/Screenshots and copied to clipboard)
+      hl.bind("Print",          hl.dsp.exec_cmd("${hyprshot} -m region"))
+      hl.bind("SHIFT + Print",  hl.dsp.exec_cmd("${hyprshot} -m window"))
+      hl.bind("CTRL + Print",   hl.dsp.exec_cmd("${hyprshot} -m output -m active"))
 
       hl.bind(mod .. " + SHIFT + right", hl.dsp.window.move({ workspace = "+1" }))
       hl.bind(mod .. " + SHIFT + left",  hl.dsp.window.move({ workspace = "-1" }))
