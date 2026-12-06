@@ -15,6 +15,9 @@
       ${pkgs.wlsunset}/bin/wlsunset -l 40.7128 -L -74.0060 -t 3500 -T 6500 &
 
     '';
+    grimblast = "${pkgs.grimblast}/bin/grimblast";
+    satty = "${pkgs.satty}/bin/satty";
+    wlCopy = "${pkgs.wl-clipboard}/bin/wl-copy";
   in {
     enable = true;
     systemd.enable = true;
@@ -51,6 +54,10 @@
       hl.bind(mod .. " + C", hl.dsp.window.close())
       hl.bind(mod .. " + M", hl.dsp.exit())
       hl.bind("ALT + TAB", hl.dsp.exec_cmd("rofi -show drun -show-icons"))
+
+      -- Screenshots: Print = region to clipboard, Shift+Print = region into satty to annotate
+      hl.bind("Print", hl.dsp.exec_cmd("${grimblast} --freeze copy area"))
+      hl.bind("SHIFT + Print", hl.dsp.exec_cmd("${grimblast} --freeze save area - | ${satty} --filename - --copy-command ${wlCopy} --early-exit"))
 
       hl.bind(mod .. " + SHIFT + right", hl.dsp.window.move({ workspace = "+1" }))
       hl.bind(mod .. " + SHIFT + left",  hl.dsp.window.move({ workspace = "-1" }))
