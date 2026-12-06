@@ -18,6 +18,9 @@
     # Claude Code
     claude-code
 
+    # Matrix animations
+    cmatrix
+
     # CLI for codecrafters projects
     codecrafters-cli
 
@@ -32,6 +35,9 @@
 
     # Better find
     fd
+
+    # Random text
+    fortune
 
     # Fuzzy find
     fzf
