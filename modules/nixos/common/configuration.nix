@@ -37,6 +37,12 @@
 
   programs.zsh.enable = true;
 
+  # direnv for automatic dev shell loading
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   users.users.domenico = {
     isNormalUser = true;
     initialPassword = "domo";
