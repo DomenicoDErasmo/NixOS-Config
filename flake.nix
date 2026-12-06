@@ -42,7 +42,6 @@
         modules = [
           ./modules/nixos/computers/configuration.nix
           ./hosts/desktop/hardware-configuration.nix
-          hyprland.nixosModules.default
           neovimNightlyOverlay.nixosModules
         ];
       };
@@ -51,7 +50,6 @@
         modules = [
           ./modules/nixos/computers/configuration.nix
           ./hosts/laptop/hardware-configuration.nix
-          hyprland.nixosModules.default
           neovimNightlyOverlay.nixosModules
         ];
       };
