@@ -18,51 +18,51 @@
   in {
     enable = true;
     systemd.enable = true;
-    configType = "hyprlang";
+    # Hyprland >= 0.57 only reads hyprland.lua; hyprland.conf is ignored.
+    configType = "lua";
 
-    settings = {
-      exec-once = ''${startupScript}/bin/post-hyprland-startup'';
-      "$mod" = "SUPER";
-      bind = [
-        "$mod, Q, exec, ghostty"
-        "$mod, W, exec, waybar"
-        "$mod, C, killactive"
-        "$mod, M, exit"
-        "ALT, TAB, exec, rofi -show drun -show-icons"
-        "$mod SHIFT, right, movetoworkspace, +1"
-        "$mod SHIFT, left, movetoworkspace, -1"
-        "$mod SHIFT, 1, movetoworkspace, 1"
-        "$mod SHIFT, 2, movetoworkspace, 2"
-        "$mod SHIFT, 3, movetoworkspace, 3"
-        "$mod SHIFT, 4, movetoworkspace, 4"
-        "$mod SHIFT, 5, movetoworkspace, 5"
-        # Trying to keep keybinds consistent between work and PC
-        "$mod CTRL ALT, left, movewindow, l"
-        "$mod CTRL ALT, up, movewindow, u"
-        "$mod CTRL ALT, right, movewindow, r"
-        "$mod CTRL ALT, down, movewindow, d"
-      ];
+    extraConfig = ''
+      local mod = "SUPER"
 
-      input = {
-        kb_options = "caps:escape";
-      };
+      hl.on("hyprland.start", function()
+        hl.exec_cmd("${startupScript}/bin/post-hyprland-startup")
+      end)
 
-      decoration = {
-        rounding = 16;
-      };
+      ---- Monitors ----
+      hl.monitor({ output = "DP-3",     mode = "2560x1440@143.97", position = "0x0",    scale = 1 })
+      hl.monitor({ output = "HDMI-A-1", mode = "2560x1440@143.98", position = "2560x0", scale = 1 })
 
-      monitor = [
-        "DP-3,2560x1440@143.97,0x0,1"
-        "HDMI-A-1,2560x1440@143.98,2560x0,1"
-      ];
+      ---- Workspaces ----
+      hl.workspace_rule({ workspace = "1", default = true })
 
-      workspace = [
-        "1,default:true"
-        "2"
-        "3"
-        "4"
-        "5"
-      ];
-    };
+      ---- Options ----
+      hl.config({
+        input = {
+          kb_options = "caps:escape",
+        },
+        decoration = {
+          rounding = 16,
+        },
+      })
+
+      ---- Binds ----
+      hl.bind(mod .. " + Q", hl.dsp.exec_cmd("ghostty"))
+      hl.bind(mod .. " + W", hl.dsp.exec_cmd("waybar"))
+      hl.bind(mod .. " + C", hl.dsp.window.close())
+      hl.bind(mod .. " + M", hl.dsp.exit())
+      hl.bind("ALT + TAB", hl.dsp.exec_cmd("rofi -show drun -show-icons"))
+
+      hl.bind(mod .. " + SHIFT + right", hl.dsp.window.move({ workspace = "+1" }))
+      hl.bind(mod .. " + SHIFT + left",  hl.dsp.window.move({ workspace = "-1" }))
+      for i = 1, 5 do
+        hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+      end
+
+      -- Trying to keep keybinds consistent between work and PC
+      hl.bind(mod .. " + CTRL + ALT + left",  hl.dsp.window.move({ direction = "left" }))
+      hl.bind(mod .. " + CTRL + ALT + up",    hl.dsp.window.move({ direction = "up" }))
+      hl.bind(mod .. " + CTRL + ALT + right", hl.dsp.window.move({ direction = "right" }))
+      hl.bind(mod .. " + CTRL + ALT + down",  hl.dsp.window.move({ direction = "down" }))
+    '';
   };
 }
