@@ -1,4 +1,7 @@
 # README
 
-Run `nix develop`
-Open your editor of choice
+1. Copy this flake.nix and .envrc to your project root
+2. Run `direnv allow`
+3. Open your editor of choice
+
+The environment loads automatically when you cd into the project.

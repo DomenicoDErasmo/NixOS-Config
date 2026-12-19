@@ -12,19 +12,14 @@
   in {
     devShells.${system}.default = pkgs.mkShell {
       buildInputs = [
-        pkgs.python316
-        pkgs.python316Packages.pip
-        pkgs.python316Packages.virtualenv
+        pkgs.python314
+        pkgs.python314Packages.pip
+        pkgs.python314Packages.virtualenv
         pkgs.pyright
         pkgs.pylint
         pkgs.black
         pkgs.mypy
-        pkgs.zsh
       ];
-
-      shellHook = ''
-        zsh
-      '';
     };
   };
 }
