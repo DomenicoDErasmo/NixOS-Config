@@ -12,9 +12,9 @@
   in {
     devShells.${system}.default = pkgs.mkShell {
       buildInputs = [
-        pkgs.python313
-        pkgs.python313Packages.pip
-        pkgs.python313Packages.virtualenv
+        pkgs.python316
+        pkgs.python316Packages.pip
+        pkgs.python316Packages.virtualenv
         pkgs.pyright
         pkgs.pylint
         pkgs.black
