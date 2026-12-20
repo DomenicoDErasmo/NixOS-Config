@@ -24,6 +24,10 @@
       ];
 
       shellHook = ''
+        # mkShell's $out points inside this (space-containing) directory and the
+        # linker hook adds "-rpath $out/lib", which the cc-wrapper word-splits.
+        export NIX_LDFLAGS="''${NIX_LDFLAGS//"-rpath $out/lib"/}"
+
         export CC=${pkgs.llvmPackages_21.clang}/bin/clang
         export CXX=${pkgs.llvmPackages_21.clang}/bin/clang++
 
@@ -40,7 +44,7 @@
 
         export PATH=${pkgs.llvmPackages_21.lldb}/bin:$PATH
 
-        if [ -z "$ZSH_VERSION" ]; then
+        if [ -z "$ZSH_VERSION" ] && [ -z "$DIRENV_IN_ENVRC" ]; then
           exec zsh
         fi
       '';

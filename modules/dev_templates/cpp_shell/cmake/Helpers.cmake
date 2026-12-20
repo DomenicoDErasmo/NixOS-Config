@@ -41,6 +41,7 @@ function(add_exercise name)
         include(GoogleTest)
         gtest_discover_tests(${exe_name}
             WORKING_DIRECTORY "${exercise_dir}/tests"
+            DISCOVERY_MODE PRE_TEST
         )
     endforeach()
 endfunction()
